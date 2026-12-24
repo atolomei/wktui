@@ -112,7 +112,7 @@ public class DataMediaPanel<T> extends DataPanel<T> {
 		imageContainer = new WebMarkupContainer("imageContainer");
 
 		// image-link: visible only when thumbnail is available
-		imageLink = new ExternalLink("image-link", new PropertyModel<>(this, "fileUrl")) {
+		imageLink = new ExternalLink("image-link", resolvedFileUrlModel()) {
 			private static final long serialVersionUID = 1L;
 
 			@Override
@@ -168,7 +168,7 @@ public class DataMediaPanel<T> extends DataPanel<T> {
 
 		
 		// title-link
-		titleLink = new ExternalLink("title-link", new PropertyModel<>(this, "fileUrl")) {
+		titleLink = new ExternalLink("title-link", resolvedFileUrlModel()) {
 			private static final long serialVersionUID = 1L;
 
 			@Override
@@ -255,6 +255,18 @@ public class DataMediaPanel<T> extends DataPanel<T> {
 	 */
 	public boolean hasThumbnail() {
 		return false;
+	}
+
+	/** Model returning {@link #getFileUrl()} prefixed with the context path when root-relative. */
+	private IModel<String> resolvedFileUrlModel() {
+		return new IModel<String>() {
+			private static final long serialVersionUID = 1L;
+
+			@Override
+			public String getObject() {
+				return io.wktui.util.UrlUtil.resolve(getFileUrl());
+			}
+		};
 	}
 
 	/**

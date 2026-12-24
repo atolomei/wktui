@@ -35,7 +35,7 @@ public class MainMenuLinkItem extends MenuItemPanel<Void> {
 	public void onInitialize() {
 		super.onInitialize();
 
-		ExternalLink link = new ExternalLink("link", getUrl()) {
+		ExternalLink link = new ExternalLink("link", io.wktui.util.UrlUtil.resolve(getUrl())) {
 			private static final long serialVersionUID = 1L;
 
 			@Override

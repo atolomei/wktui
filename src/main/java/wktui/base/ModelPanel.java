@@ -8,8 +8,6 @@ public class ModelPanel<T> extends BasePanel {
 	private static final long serialVersionUID = 1L;
 	
 	private IModel<T> model;
-	
-	
 
 	public ModelPanel(String id, IModel<T> model) {
 		super(id);

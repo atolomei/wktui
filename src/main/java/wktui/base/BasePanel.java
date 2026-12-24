@@ -102,6 +102,7 @@ public abstract class BasePanel extends Panel {
 	 * 
 	 * @return
 	 */
+	/**
 	protected String getServerUrl() {
 		String protocol = ((WebRequest) RequestCycle.get().getRequest()).getUrl().getProtocol();
 		String host = ((WebRequest) RequestCycle.get().getRequest()).getUrl().getHost();
@@ -109,7 +110,8 @@ public abstract class BasePanel extends Panel {
 		String port = (iport.equals(80) || iport.equals(443) ? "" : (":" + iport.toString()));
 		return protocol + "://" + host + port;
 	}
-
+**/
+	
 	protected void addListeners() {
 	}
 

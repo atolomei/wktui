@@ -34,8 +34,8 @@ public abstract class LinkMenuItem<T> extends MenuItemPanel<T> {
 	
 	
 	
-	public void onClick()  {
-	}
+	public abstract void onClick();
+	
 	
 	public boolean isEnabled() {
 		return true;

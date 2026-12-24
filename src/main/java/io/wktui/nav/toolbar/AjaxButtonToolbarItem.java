@@ -10,7 +10,11 @@ public abstract class AjaxButtonToolbarItem<T> extends ButtonToolbarItem<T> {
 	private static final long serialVersionUID = 1L;
 
 	private AjaxLink<T> link;
+	 
+	
+	 
 
+	
 	public AjaxButtonToolbarItem() {
 		super("item");
 	}

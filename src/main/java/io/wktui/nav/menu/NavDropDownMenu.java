@@ -171,7 +171,14 @@ public class NavDropDownMenu<T> extends DropDownMenu<T> {
 				private static final long serialVersionUID = 1L;
 
 				public boolean isVisible() {
-					return (getSubtitle() != null) || (getTitle()!=null);
+					
+					if (getTitle() != null && getTitle().getObject() != null && !getTitle().getObject().isBlank())
+						return true;
+				
+					if (getSubtitle() != null && getSubtitle().getObject() != null && !getSubtitle().getObject().isBlank())
+						return true;
+				
+					return false;
 				}
 			};
 			add(titleSubtitleContainer);
@@ -257,6 +264,7 @@ public class NavDropDownMenu<T> extends DropDownMenu<T> {
 			icon.setVisible(getIconCss() != null);
 		
 		}
+		
 
 	}
 

@@ -3,9 +3,10 @@ package io.wktui.nav.breadcrumb;
 import org.apache.wicket.AttributeModifier;
 import org.apache.wicket.markup.html.WebMarkupContainer;
 import org.apache.wicket.markup.html.basic.Label;
-import org.apache.wicket.markup.html.pages.RedirectPage;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.Model;
+
+import org.apache.wicket.request.flow.RedirectToUrlException;
 
 public class HREFBCElement extends BreadcrumbBasePanel implements IBCElement {
 
@@ -50,15 +51,24 @@ public class HREFBCElement extends BreadcrumbBasePanel implements IBCElement {
         this.label = label;
     }
 
+    /**
+     * Root-relative URLs ("/users") get the servlet context path prefixed
+     * (e.g. "/jurisprudencia"). Absolute URLs, "//host" URLs and URLs that
+     * already include the context path are left untouched.
+     */
+    protected String getResolvedUrl() {
+        return io.wktui.util.UrlUtil.resolve(this.url);
+    }
+
     @Override
     public void onClick() {
-        setResponsePage( new RedirectPage(this.url));
+        throw new RedirectToUrlException(getResolvedUrl());
     }
 
     public void onInitialize() {
         super.onInitialize();
         WebMarkupContainer ln = new WebMarkupContainer("link");
-        ln.add(new AttributeModifier("href", this.url));
+        ln.add(new AttributeModifier("href", getResolvedUrl()));
         add(ln);
         Label la = new Label("label", new Model<String>(pad(this.label.getObject())));
         la.setEscapeModelStrings(false);

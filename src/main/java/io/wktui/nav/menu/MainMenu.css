@@ -32,9 +32,10 @@
 .main-menu .main-menu-entry .main-menu-title {
 	font-weight: bold;
 	text-transform: uppercase;
-	font-size: 0.85em;
+	font-size: 1em;
 	letter-spacing: 0.06em;
-	color: #adb5bd;
+	color: white;
+	border-top:1px solid #999999;
 }
 
 /* md and larger: fixed panel 380px wide below the top bar,

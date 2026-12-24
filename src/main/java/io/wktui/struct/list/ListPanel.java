@@ -2,6 +2,7 @@ package io.wktui.struct.list;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 import org.apache.wicket.AttributeModifier;
 import org.apache.wicket.ajax.AjaxRequestTarget;
@@ -83,6 +84,8 @@ public class ListPanel<T> extends BasePanel {
 	private NavDropDownMenu<Void> settingsMenu;
 	private AjaxPagingNavigator navigator;
 
+	
+	
 	/**
 	 * 
 	 * 
@@ -767,6 +770,11 @@ public class ListPanel<T> extends BasePanel {
 			else
 				liveSearch = Boolean.valueOf(false);
 		}
+	}
+
+	public void setLocale(Locale forLanguageTag) {
+		getSession().setLocale(forLanguageTag);
+		
 	}
 
 }

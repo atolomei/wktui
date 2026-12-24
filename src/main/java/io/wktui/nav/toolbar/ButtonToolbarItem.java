@@ -19,6 +19,9 @@ public abstract class ButtonToolbarItem<T> extends ToolbarItem {
  
 	private WebMarkupContainer icon;
 	
+ 
+	
+	
 	public ButtonToolbarItem()  {
 		super("item");
 	}
@@ -89,18 +92,25 @@ public abstract class ButtonToolbarItem<T> extends ToolbarItem {
 			link.add(new AttributeModifier("title", getButtonTitle()));
 	}
 	
+
 	
+	String labelCss;
+	
+	public void setLabelCss(String css) {
+		this.labelCss=css;
+	}
+	
+	public String  getLabelCss() {
+		return labelCss;
+	}
+
 	protected String getButtonCss() {
 		return "btn btn-sm btn-outline-primary mt-1";
 	}
 	
-	protected String getLabelCss() {
-		return null;
-	}
+ 
 
-	protected String getIconCss() {
-		return null;
-	}
+	 
 	
 	public IModel<String> getButtonTitle() {
 		return null;

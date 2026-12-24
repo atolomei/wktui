@@ -1,7 +1,10 @@
 package io.wktui.nav.toolbar;
 
+import java.util.Optional;
+
 import org.apache.wicket.model.IModel;
 
+ 
 import io.wktui.nav.menu.DropDownMenu;
 import io.wktui.nav.menu.MenuItemFactory;
 import io.wktui.nav.menu.NavDropDownMenu;
@@ -15,14 +18,8 @@ public class DropDownMenuToolbarItem<T> extends ToolbarItem {
 	private IModel<T> model;
 	private IModel<String> title;
 	
-	 
 	
-	public void setIconCss(String string) {
-		super.setIconCss(string);
-		if (menu!=null)
-			menu.setIconCss( getIconCss() );
-	}
-
+	
 	
 	
 	public DropDownMenuToolbarItem(String id) {
@@ -55,6 +52,14 @@ public class DropDownMenuToolbarItem<T> extends ToolbarItem {
 		super.setAlign(align);
 	}
 
+	
+	public void setIconCss(String string) {
+		super.setIconCss(string);
+		if (menu!=null)
+			menu.setIconCss( getIconCss() );
+	}
+
+	
 	public IModel<T> getModel() {
 		return this.model;
 	}
@@ -73,6 +78,8 @@ public class DropDownMenuToolbarItem<T> extends ToolbarItem {
 		
 		if (this.model!=null)
 			this.model.detach();
+		
+		 
 	}
 	 	
 	public void addItem(MenuItemFactory<T> item) {
@@ -117,6 +124,7 @@ public class DropDownMenuToolbarItem<T> extends ToolbarItem {
 			if (getIconCss()!=null)
 				menu.setIconCss(getIconCss());
 		}
+		
 		add(menu);
 	}
 
